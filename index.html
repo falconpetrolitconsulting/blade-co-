@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLADE & CO. — Premium Barbershop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              200: '#BFDBFE',
+              300: '#93C5FD',
+              400: '#60A5FA',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+              800: '#1E40AF',
+              900: '#1E3A8A',
+              950: '#0F1D4A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; cursor: none !important; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #ffffff; color: #1a1a2e; overflow-x: hidden; }
+
+    /* Custom Cursor */
+    .cursor-dot {
+      position: fixed;
+      top: 0; left: 0;
+      width: 6px; height: 6px;
+      background: #2563EB;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+    }
+    .cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(37, 99, 235, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.25s ease,
+                  background 0.25s ease,
+                  opacity 0.25s ease;
+    }
+
+    /* Cursor states */
+    .cursor-dot.hovering {
+      width: 10px; height: 10px;
+      background: #1E40AF;
+    }
+    .cursor-ring.hovering {
+      width: 52px; height: 52px;
+      border-color: rgba(37, 99, 235, 0.25);
+      background: rgba(37, 99, 235, 0.06);
+    }
+    .cursor-dot.clicking {
+      width: 4px; height: 4px;
+      background: #1E3A8A;
+    }
+    .cursor-ring.clicking {
+      width: 28px; height: 28px;
+      border-color: rgba(30, 58, 138, 0.6);
+    }
+    .cursor-dot.text-hover {
+      width: 3px; height: 28px;
+      border-radius: 2px;
+      background: #2563EB;
+    }
+    .cursor-ring.text-hover {
+      width: 44px; height: 44px;
+      border-color: rgba(37, 99, 235, 0.15);
+      background: rgba(37, 99, 235, 0.03);
+    }
+    .cursor-dot.hide { opacity: 0; }
+    .cursor-ring.hide { opacity: 0; }
+
+    /* Hide default on touch devices */
+    @media (pointer: coarse) {
+      .cursor-dot, .cursor-ring { display: none !important; }
+      * { cursor: auto !important; }
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes barberPole {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 60px; }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .slide-right { opacity: 0; transform: translateX(-40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .slide-right.visible { opacity: 1; transform: translateX(0); }
+    .scale-in { opacity: 0; transform: scale(0.9); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .scale-in.visible { opacity: 1; transform: scale(1); }
+
+    .animate-fade-up { animation: fadeUp 0.8s ease forwards; }
+    .animate-fade-in { animation: fadeIn 1s ease forwards; }
+    .animate-slide-right { animation: slideRight 0.8s ease forwards; }
+    .animate-scale-in { animation: scaleIn 0.8s ease forwards; }
+    .animate-float { animation: float 4s ease-in-out infinite; }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+
+    .barber-pole {
+      background: repeating-linear-gradient(
+        -45deg,
+        #2563EB, #2563EB 10px,
+        #ffffff 10px, #ffffff 20px,
+        #1E3A8A 20px, #1E3A8A 30px,
+        #ffffff 30px, #ffffff 40px
+      );
+      background-size: 100% 60px;
+      animation: barberPole 2s linear infinite;
+    }
+
+    .marquee-track { animation: marquee 20s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .nav-glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+    }
+
+    .service-card {
+      background: #ffffff;
+      border: 1px solid #E5E7EB;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .service-card:hover {
+      border-color: #93C5FD;
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .price-card {
+      background: #ffffff;
+      border: 1px solid #E5E7EB;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .price-card:hover {
+      border-color: #3B82F6;
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.15);
+      transform: translateY(-6px);
+    }
+    .price-card.featured {
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .price-card.featured:hover {
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.35);
+    }
+
+    .gallery-item { overflow: hidden; position: relative; }
+    .gallery-item img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15, 29, 74, 0.8), transparent 60%);
+      opacity: 0; transition: opacity 0.4s ease;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .btn-primary {
+      background: #2563EB;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #1D4ED8, #3B82F6);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover { box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4); transform: translateY(-2px); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-outline {
+      border: 2px solid #2563EB;
+      color: #2563EB;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: #2563EB;
+      color: #ffffff;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .testimonial-card {
+      background: #ffffff;
+      border: 1px solid #E5E7EB;
+      transition: all 0.4s ease;
+    }
+    .testimonial-card:hover {
+      border-color: #BFDBFE;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.08);
+    }
+
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F3F4F6; }
+    ::-webkit-scrollbar-thumb { background: #93C5FD; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: #1E3A8A; color: white;
+      padding: 1rem 1.5rem; border-radius: 0.75rem;
+      box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+      transform: translateY(120%); opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 9999;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 29, 74, 0.5);
+      backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 100;
+    }
+    .modal-backdrop.active { opacity: 1; pointer-events: all; }
+    .modal-content {
+      position: fixed; top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      opacity: 0; pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 101;
+    }
+    .modal-content.active { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: all; }
+
+    /* Inputs need pointer cursor override since we hide all */
+    input, select, textarea { cursor: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">
+    <div class="flex items-center gap-3">
+      <iconify-icon icon="lucide:check-circle" width="20"></iconify-icon>
+      <span id="toastMsg" class="text-sm font-medium">Booking confirmed!</span>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeModal()"></div>
+  <div id="modalContent" class="modal-content w-full max-w-lg px-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold text-brand-900">Book Your Appointment</h3>
+        <button onclick="closeModal()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-brand-50 transition-colors">
+          <iconify-icon icon="lucide:x" width="18" class="text-gray-400"></iconify-icon>
+        </button>
+      </div>
+      <form id="bookingForm" onsubmit="submitBooking(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+          <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+          <input type="tel" required placeholder="+1 (555) 000-0000" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+            <input type="date" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Time</label>
+            <select required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm">
+              <option value="">Select</option>
+              <option>9:00 AM</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>3:00 PM</option>
+              <option>4:00 PM</option>
+              <option>5:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Service</label>
+          <select required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all text-sm">
+            <option value="">Choose a service</option>
+            <option>Classic Haircut — $35</option>
+            <option>Beard Trim — $20</option>
+            <option>Haircut + Beard — $50</option>
+            <option>Haircut + Wash + Style — $45</option>
+            <option>The Full Treatment — $75</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary w-full py-3.5 rounded-xl font-semibold text-sm mt-2">
+          <span class="flex items-center justify-center gap-2">
+            <iconify-icon icon="lucide:calendar-check" width="18"></iconify-icon>
+            Confirm Booking
+          </span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center">
+            <iconify-icon icon="lucide:scissors" width="18" class="text-white"></iconify-icon>
+          </div>
+          <span class="text-lg font-bold text-brand-900 tracking-tight">BLADE & CO.</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#services" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Services</a>
+          <a href="#pricing" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Pricing</a>
+          <a href="#gallery" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Gallery</a>
+          <a href="#reviews" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Reviews</a>
+          <a href="#about" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">About</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="openModal()" class="hidden sm:flex btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold">
+            <span>Book Now</span>
+          </button>
+          <button id="menuToggle" onclick="toggleMenu()" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl hover:bg-brand-50 transition-colors">
+            <iconify-icon icon="lucide:menu" width="20" class="text-brand-900" id="menuIcon"></iconify-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 w-72 bg-white z-50 shadow-2xl">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-10">
+        <span class="text-lg font-bold text-brand-900">Menu</span>
+        <button onclick="toggleMenu()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-brand-50">
+          <iconify-icon icon="lucide:x" width="18" class="text-gray-500"></iconify-icon>
+        </button>
+      </div>
+      <div class="flex flex-col gap-1">
+        <a href="#services" onclick="toggleMenu()" class="px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-all">Services</a>
+        <a href="#pricing" onclick="toggleMenu()" class="px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-all">Pricing</a>
+        <a href="#gallery" onclick="toggleMenu()" class="px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-all">Gallery</a>
+        <a href="#reviews" onclick="toggleMenu()" class="px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-all">Reviews</a>
+        <a href="#about" onclick="toggleMenu()" class="px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-all">About</a>
+      </div>
+      <button onclick="openModal(); toggleMenu();" class="btn-primary w-full py-3 rounded-xl text-sm font-semibold mt-8">
+        <span class="flex items-center justify-center gap-2">
+          <iconify-icon icon="lucide:calendar-check" width="16"></iconify-icon>
+          Book Now
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="min-h-screen flex items-center relative overflow-hidden pt-16">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-20 right-0 w-96 h-96 bg-brand-100 rounded-full blur-3xl opacity-50"></div>
+      <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-50 rounded-full blur-3xl opacity-60"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-50/30 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full py-12 lg:py-0">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        <div class="relative z-10">
+          <div class="animate-fade-up opacity-0" style="animation-fill-mode: forwards;">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 border border-brand-100 rounded-full mb-8">
+              <div class="w-2 h-2 bg-brand-500 rounded-full animate-pulse"></div>
+              <span class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Now Accepting Walk-ins</span>
+            </div>
+          </div>
+          <h1 class="animate-fade-up opacity-0 delay-100 text-5xl sm:text-6xl lg:text-7xl font-extrabold text-brand-950 leading-[1.05] tracking-tight" style="animation-fill-mode: forwards;">
+            Where Style
+            <span class="block text-brand-600">Meets Precision</span>
+          </h1>
+          <p class="animate-fade-up opacity-0 delay-200 mt-6 text-lg text-gray-500 leading-relaxed max-w-lg" style="animation-fill-mode: forwards;">
+            Premium grooming experience crafted by master barbers. Classic cuts, modern fades, and beard sculpting — all under one roof.
+          </p>
+          <div class="animate-fade-up opacity-0 delay-300 flex flex-wrap gap-4 mt-10" style="animation-fill-mode: forwards;">
+            <button onclick="openModal()" class="btn-primary px-8 py-4 rounded-xl font-semibold text-sm">
+              <span class="flex items-center gap-2">
+                Book Appointment
+                <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+              </span>
+            </button>
+            <a href="#services" class="btn-outline px-8 py-4 rounded-xl font-semibold text-sm flex items-center gap-2">
+              View Services
+            </a>
+          </div>
+          <div class="animate-fade-up opacity-0 delay-400 flex items-center gap-8 mt-12 pt-8 border-t border-gray-100" style="animation-fill-mode: forwards;">
+            <div>
+              <div class="text-2xl font-bold text-brand-900">12+</div>
+              <div class="text-xs text-gray-400 mt-0.5">Years Experience</div>
+            </div>
+            <div class="w-px h-10 bg-gray-200"></div>
+            <div>
+              <div class="text-2xl font-bold text-brand-900">15K+</div>
+              <div class="text-xs text-gray-400 mt-0.5">Happy Clients</div>
+            </div>
+            <div class="w-px h-10 bg-gray-200"></div>
+            <div>
+              <div class="text-2xl font-bold text-brand-900">4.9</div>
+              <div class="text-xs text-gray-400 mt-0.5 flex items-center gap-1">
+                <iconify-icon icon="lucide:star" width="10" class="text-yellow-400"></iconify-icon>
+                Rating
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative animate-scale-in opacity-0 delay-200" style="animation-fill-mode: forwards;">
+          <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-2xl">
+            <img src="https://picsum.photos/seed/barber-hero-main/800/1000.jpg" alt="Barber at work" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-950/40 via-transparent to-transparent"></div>
+          </div>
+          <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl p-5 shadow-xl border border-gray-100 animate-float">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-brand-50 rounded-xl flex items-center justify-center">
+                <iconify-icon icon="lucide:scissors" width="22" class="text-brand-600"></iconify-icon>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-brand-900">Next Slot</div>
+                <div class="text-xs text-gray-400">Today, 2:30 PM</div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -top-4 -right-4 bg-white rounded-2xl px-4 py-3 shadow-xl border border-gray-100 animate-float" style="animation-delay: 1s;">
+            <div class="flex items-center gap-1.5">
+              <div class="flex">
+                <iconify-icon icon="lucide:star" width="14" class="text-yellow-400"></iconify-icon>
+                <iconify-icon icon="lucide:star" width="14" class="text-yellow-400"></iconify-icon>
+                <iconify-icon icon="lucide:star" width="14" class="text-yellow-400"></iconify-icon>
+                <iconify-icon icon="lucide:star" width="14" class="text-yellow-400"></iconify-icon>
+                <iconify-icon icon="lucide:star" width="14" class="text-yellow-400"></iconify-icon>
+              </div>
+              <span class="text-xs font-bold text-brand-900 ml-1">4.9</span>
+            </div>
+            <div class="text-[10px] text-gray-400 mt-1">2,847 reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="py-6 bg-brand-950 overflow-hidden">
+    <div class="flex whitespace-nowrap">
+      <div class="marquee-track flex items-center gap-8">
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:scissors" width="16"></iconify-icon> Classic Cuts</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:star" width="16"></iconify-icon> Premium Quality</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:zap" width="16"></iconify-icon> Quick Service</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:heart" width="16"></iconify-icon> Client Love</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:crown" width="16"></iconify-icon> Master Barbers</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:shield-check" width="16"></iconify-icon> Trusted Brand</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:scissors" width="16"></iconify-icon> Classic Cuts</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:star" width="16"></iconify-icon> Premium Quality</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:zap" width="16"></iconify-icon> Quick Service</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:heart" width="16"></iconify-icon> Client Love</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:crown" width="16"></iconify-icon> Master Barbers</span>
+        <span class="text-brand-700">✦</span>
+        <span class="text-sm font-semibold text-brand-300 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:shield-check" width="16"></iconify-icon> Trusted Brand</span>
+        <span class="text-brand-700">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-24 bg-gray-50/50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 border border-brand-100 rounded-full mb-6">
+          <iconify-icon icon="lucide:sparkles" width="14" class="text-brand-600"></iconify-icon>
+          <span class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Our Services</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-950 tracking-tight">Crafted for <span class="text-brand-600">Gentlemen</span></h2>
+        <p class="text-gray-500 mt-4 text-lg leading-relaxed">From classic cuts to modern styles, we offer a full range of grooming services tailored to your look.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-4 lg:gap-6">
+        <div class="md:col-span-4 service-card rounded-2xl overflow-hidden group fade-up">
+          <div class="grid sm:grid-cols-2 h-full">
+            <div class="p-8 flex flex-col justify-center">
+              <div class="w-12 h-12 bg-brand-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-brand-100 transition-colors">
+                <iconify-icon icon="lucide:scissors" width="22" class="text-brand-600"></iconify-icon>
+              </div>
+              <h3 class="text-xl font-bold text-brand-900 mb-2">Classic Haircut</h3>
+              <p class="text-sm text-gray-500 leading-relaxed mb-4">Precision cutting with attention to detail. Tailored to your face shape and hair type for the perfect look.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-bold text-brand-600">$35</span>
+                <span class="text-xs text-gray-400">30 min</span>
+              </div>
+            </div>
+            <div class="h-48 sm:h-full">
+              <img src="https://picsum.photos/seed/barber-cut1/600/500.jpg" alt="Classic Haircut" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-2 service-card rounded-2xl p-8 flex flex-col justify-between fade-up" style="transition-delay: 0.1s;">
+          <div>
+            <div class="w-12 h-12 bg-brand-50 rounded-xl flex items-center justify-center mb-5">
+              <iconify-icon icon="lucide:pen-tool" width="22" class="text-brand-600"></iconify-icon>
+            </div>
+            <h3 class="text-xl font-bold text-brand-900 mb-2">Beard Trim</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">Sculpted beard shaping with hot towel treatment and premium oils.</p>
+          </div>
+          <div class="flex items-center justify-between mt-6">
+            <span class="text-2xl font-bold text-brand-600">$20</span>
+            <span class="text-xs text-gray-400">20 min</span>
+          </div>
+        </div>
+        <div class="md:col-span-2 service-card rounded-2xl p-8 flex flex-col justify-between fade-up" style="transition-delay: 0.15s;">
+          <div>
+            <div class="w-12 h-12 bg-brand-50 rounded-xl flex items-center justify-center mb-5">
+              <iconify-icon icon="lucide:layers" width="22" class="text-brand-600"></iconify-icon>
+            </div>
+            <h3 class="text-xl font-bold text-brand-900 mb-2">Skin Fade</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">Seamless gradient fades from skin to length. Sharp and clean every time.</p>
+          </div>
+          <div class="flex items-center justify-between mt-6">
+            <span class="text-2xl font-bold text-brand-600">$40</span>
+            <span class="text-xs text-gray-400">40 min</span>
+          </div>
+        </div>
+        <div class="md:col-span-4 service-card rounded-2xl overflow-hidden group fade-up" style="transition-delay: 0.2s;">
+          <div class="grid sm:grid-cols-2 h-full">
+            <div class="h-48 sm:h-full order-2 sm:order-1">
+              <img src="https://picsum.photos/seed/barber-treatment2/600/500.jpg" alt="Full Treatment" class="w-full h-full object-cover">
+            </div>
+            <div class="p-8 flex flex-col justify-center order-1 sm:order-2">
+              <div class="w-12 h-12 bg-brand-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-brand-100 transition-colors">
+                <iconify-icon icon="lucide:crown" width="22" class="text-brand-600"></iconify-icon>
+              </div>
+              <h3 class="text-xl font-bold text-brand-900 mb-2">The Full Treatment</h3>
+              <p class="text-sm text-gray-500 leading-relaxed mb-4">Haircut, beard sculpt, hot towel shave, scalp massage, and premium styling — the ultimate experience.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-bold text-brand-600">$75</span>
+                <span class="text-xs text-gray-400">75 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-3 service-card rounded-2xl p-8 flex flex-col justify-between fade-up" style="transition-delay: 0.25s;">
+          <div>
+            <div class="w-12 h-12 bg-brand-50 rounded-xl flex items-center justify-center mb-5">
+              <iconify-icon icon="lucide:droplets" width="22" class="text-brand-600"></iconify-icon>
+            </div>
+            <h3 class="text-xl font-bold text-brand-900 mb-2">Haircut + Wash + Style</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">Complete service with luxurious hair wash, precision cut, and professional styling.</p>
+          </div>
+          <div class="flex items-center justify-between mt-6">
+            <span class="text-2xl font-bold text-brand-600">$45</span>
+            <span class="text-xs text-gray-400">45 min</span>
+          </div>
+        </div>
+        <div class="md:col-span-3 service-card rounded-2xl p-8 flex flex-col justify-between fade-up" style="transition-delay: 0.3s;">
+          <div>
+            <div class="w-12 h-12 bg-brand-50 rounded-xl flex items-center justify-center mb-5">
+              <iconify-icon icon="lucide:sparkles" width="22" class="text-brand-600"></iconify-icon>
+            </div>
+            <h3 class="text-xl font-bold text-brand-900 mb-2">Kids Haircut</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">Gentle and fun experience for the little ones. Patient barbers who know how to keep kids comfortable.</p>
+          </div>
+          <div class="flex items-center justify-between mt-6">
+            <span class="text-2xl font-bold text-brand-600">$25</span>
+            <span class="text-xs text-gray-400">25 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 border border-brand-100 rounded-full mb-6">
+          <iconify-icon icon="lucide:tag" width="14" class="text-brand-600"></iconify-icon>
+          <span class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Pricing Plans</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-950 tracking-tight">Simple, Honest <span class="text-brand-600">Pricing</span></h2>
+        <p class="text-gray-500 mt-4 text-lg">No hidden fees. Pick a package that suits your grooming needs.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="price-card rounded-2xl p-8 fade-up">
+          <div class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Basic</div>
+          <div class="flex items-baseline gap-1 mb-1">
+            <span class="text-4xl font-extrabold text-brand-900">$35</span>
+          </div>
+          <p class="text-sm text-gray-400 mb-8">Perfect for a quick refresh</p>
+          <div class="space-y-3 mb-10">
+            <div class="flex items-center gap-3 text-sm text-gray-600"><iconify-icon icon="lucide:check" width="16" class="text-brand-500"></iconify-icon>Classic Haircut</div>
+            <div class="flex items-center gap-3 text-sm text-gray-600"><iconify-icon icon="lucide:check" width="16" class="text-brand-500"></iconify-icon>Neck Cleanup</div>
+            <div class="flex items-center gap-3 text-sm text-gray-600"><iconify-icon icon="lucide:check" width="16" class="text-brand-500"></iconify-icon>Style Consultation</div>
+            <div class="flex items-center gap-3 text-sm text-gray-300"><iconify-icon icon="lucide:x" width="16" class="text-gray-300"></iconify-icon>Beard Trim</div>
+            <div class="flex items-center gap-3 text-sm text-gray-300"><iconify-icon icon="lucide:x" width="16" class="text-gray-300"></iconify-icon>Hot Towel Treatment</div>
+          </div>
+          <button onclick="openModal()" class="btn-outline w-full py-3.5 rounded-xl font-semibold text-sm">Choose Basic</button>
+        </div>
+        <div class="price-card featured rounded-2xl p-8 relative fade-up" style="transition-delay: 0.1s;">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-400 text-brand-950 text-[10px] font-bold uppercase tracking-wider px-4 py-1 rounded-full">Most Popular</div>
+          <div class="text-sm font-semibold text-brand-200 uppercase tracking-wider mb-2">Premium</div>
+          <div class="flex items-baseline gap-1 mb-1"><span class="text-4xl font-extrabold">$50</span></div>
+          <p class="text-sm text-brand-200 mb-8">Best value for the full look</p>
+          <div class="space-y-3 mb-10">
+            <div class="flex items-center gap-3 text-sm text-brand-100"><iconify-icon icon="lucide:check" width="16" class="text-brand-200"></iconify-icon>Classic Haircut</div>
+            <div class="flex items-center gap-3 text-sm text-brand-100"><iconify-icon icon="lucide:check" width="16" class="text-brand-200"></iconify-icon>Neck Cleanup</div>
+            <div class="flex items-center gap-3 text-sm text-brand-100"><iconify-icon icon="lucide:check" width="16" class="text-brand-200"></iconify-icon>Style Consultation</div>
+            <div class="flex items-center gap-3 text-sm text-brand-100"><iconify-icon icon="lucide:check" width="16" class="text-brand-200"></iconify-icon>Beard Trim & Shape</div>
+            <div class="flex items-center gap-3 text-sm text-brand-100"><iconify-icon icon="lucide:check" width="16" class="text-brand-200"></iconify-icon>Hot Towel Treatment</div>
+          </div>
+          <button onclick="openModal()" class="w-full py-3.5 rounded-xl font-semibold text-sm bg-white text-brand-700 hover:bg-brand-50 transition-all hover:shadow-lg hover:-translate-y-0.5">Choose Premium</button>
+        </div>
+        <div class="price-card rounded-2xl p-8 fade-up" style="transition-delay: 0.2s;">
+          <div class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">VIP</div>
+          <div class="flex items-baseline gap-1 mb-1"><span class="text-4xl font-extrabold text-brand-900">$75</span></div>
+          <p class="text-sm text-gray-400 mb-8">The ultimate grooming ritual</p>
+          <div class="space-y-3 mb-10">
+            <div class="flex items-center gap-3 text-sm text-gray-600"><iconify-icon icon="lucide:check" width="16" class="text-brand-500"></iconify-icon>Everything in Premium</div>
+            <div class="flex items-center gap-3 text-sm text-gray-600"><iconify-icon icon="lucide:check" width="16" class="text-brand-500"></iconify-icon>Scalp Massage</div>
+            <div class="flex items-center gap-3 text-sm text-gray-600"><iconify-icon icon="lucide:check" width="16" class="text-brand-500"></iconify-icon>Hot Towel Shave</div>
+            <div class="flex items-center gap-3 text-sm text-gray-600"><iconify-icon icon="lucide:check" width="16" class="text-brand-500"></iconify-icon>Premium Styling</div>
+            <div class="flex items-center gap-3 text-sm text-gray-600"><iconify-icon icon="lucide:check" width="16" class="text-brand-500"></iconify-icon>Complimentary Drink</div>
+          </div>
+          <button onclick="openModal()" class="btn-outline w-full py-3.5 rounded-xl font-semibold text-sm">Choose VIP</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="py-24 bg-brand-950">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-900/50 border border-brand-800 rounded-full mb-6">
+          <iconify-icon icon="lucide:image" width="14" class="text-brand-300"></iconify-icon>
+          <span class="text-xs font-semibold text-brand-300 uppercase tracking-wider">Our Work</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">Style <span class="text-brand-400">Gallery</span></h2>
+        <p class="text-brand-200/60 mt-4 text-lg">A look at some of our finest work. Every cut tells a story.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 lg:gap-4">
+        <div class="gallery-item rounded-2xl aspect-[3/4] scale-in" style="transition-delay: 0.05s;">
+          <img src="https://picsum.photos/seed/barber-gal1/500/670.jpg" alt="Style 1" class="w-full h-full object-cover rounded-2xl">
+          <div class="gallery-overlay rounded-2xl"><span class="text-white text-sm font-semibold">Classic Fade</span></div>
+        </div>
+        <div class="gallery-item rounded-2xl aspect-[3/4] md:row-span-2 md:aspect-auto scale-in" style="transition-delay: 0.1s;">
+          <img src="https://picsum.photos/seed/barber-gal2/500/1000.jpg" alt="Style 2" class="w-full h-full object-cover rounded-2xl">
+          <div class="gallery-overlay rounded-2xl"><span class="text-white text-sm font-semibold">Beard Sculpt</span></div>
+        </div>
+        <div class="gallery-item rounded-2xl aspect-[3/4] scale-in" style="transition-delay: 0.15s;">
+          <img src="https://picsum.photos/seed/barber-gal3/500/670.jpg" alt="Style 3" class="w-full h-full object-cover rounded-2xl">
+          <div class="gallery-overlay rounded-2xl"><span class="text-white text-sm font-semibold">Textured Crop</span></div>
+        </div>
+        <div class="gallery-item rounded-2xl aspect-[3/4] scale-in" style="transition-delay: 0.2s;">
+          <img src="https://picsum.photos/seed/barber-gal4/500/670.jpg" alt="Style 4" class="w-full h-full object-cover rounded-2xl">
+          <div class="gallery-overlay rounded-2xl"><span class="text-white text-sm font-semibold">Buzz Cut</span></div>
+        </div>
+        <div class="gallery-item rounded-2xl aspect-[3/4] scale-in" style="transition-delay: 0.25s;">
+          <img src="https://picsum.photos/seed/barber-gal5/500/670.jpg" alt="Style 5" class="w-full h-full object-cover rounded-2xl">
+          <div class="gallery-overlay rounded-2xl"><span class="text-white text-sm font-semibold">Pompadour</span></div>
+        </div>
+        <div class="gallery-item rounded-2xl aspect-[3/4] scale-in" style="transition-delay: 0.3s;">
+          <img src="https://picsum.photos/seed/barber-gal6/500/670.jpg" alt="Style 6" class="w-full h-full object-cover rounded-2xl">
+          <div class="gallery-overlay rounded-2xl"><span class="text-white text-sm font-semibold">Side Part</span></div>
+        </div>
+        <div class="gallery-item rounded-2xl aspect-[3/4] scale-in" style="transition-delay: 0.35s;">
+          <img src="https://picsum.photos/seed/barber-gal7/500/670.jpg" alt="Style 7" class="w-full h-full object-cover rounded-2xl">
+          <div class="gallery-overlay rounded-2xl"><span class="text-white text-sm font-semibold">Modern Quiff</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="py-24 bg-gray-50/50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 border border-brand-100 rounded-full mb-6">
+          <iconify-icon icon="lucide:message-circle" width="14" class="text-brand-600"></iconify-icon>
+          <span class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Testimonials</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-950 tracking-tight">What Clients <span class="text-brand-600">Say</span></h2>
+        <p class="text-gray-500 mt-4 text-lg">Real stories from our loyal community of well-groomed gentlemen.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="testimonial-card rounded-2xl p-8 fade-up">
+          <div class="flex gap-1 mb-5">
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-6">"Best barbershop in town, hands down. The attention to detail is insane. Every fade comes out perfectly clean. I've been coming here for 3 years and wouldn't go anywhere else."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/client1-face/80/80.jpg" alt="Client" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <div class="text-sm font-bold text-brand-900">Marcus Johnson</div>
+              <div class="text-xs text-gray-400">Regular since 2021</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card rounded-2xl p-8 fade-up" style="transition-delay: 0.1s;">
+          <div class="flex gap-1 mb-5">
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-6">"The Full Treatment is worth every penny. Hot towel shave, scalp massage, the whole nine yards. Walked out feeling like a million bucks. The ambiance is top-notch too."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/client2-face/80/80.jpg" alt="Client" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <div class="text-sm font-bold text-brand-900">David Chen</div>
+              <div class="text-xs text-gray-400">VIP Member</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card rounded-2xl p-8 fade-up" style="transition-delay: 0.2s;">
+          <div class="flex gap-1 mb-5">
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-yellow-400"></iconify-icon>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-6">"Brought my son here for his first real haircut. The barber was so patient and made it a fun experience. Now my boy asks to go back every month. Great with kids!"</p>
+          <div class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/client3-face/80/80.jpg" alt="Client" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <div class="text-sm font-bold text-brand-900">James Rivera</div>
+              <div class="text-xs text-gray-400">Family Client</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="relative slide-right">
+          <div class="rounded-3xl overflow-hidden aspect-[4/5] shadow-xl">
+            <img src="https://picsum.photos/seed/barber-shop-interior/800/1000.jpg" alt="Our Barbershop" class="w-full h-full object-cover">
+          </div>
+          <div class="absolute -bottom-6 -right-6 w-48 h-48 barber-pole rounded-2xl opacity-20"></div>
+          <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-100 rounded-2xl -z-10"></div>
+        </div>
+        <div class="fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 border border-brand-100 rounded-full mb-6">
+            <iconify-icon icon="lucide:info" width="14" class="text-brand-600"></iconify-icon>
+            <span class="text-xs font-semibold text-brand-700 uppercase tracking-wider">About Us</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-950 tracking-tight leading-[1.1]">More Than Just <span class="text-brand-600">a Haircut</span></h2>
+          <p class="text-gray-500 mt-6 text-lg leading-relaxed">Founded in 2012, Blade & Co. was born from a simple belief: every man deserves to feel confident. We've built a space where tradition meets modern grooming — a place to unwind, connect, and leave looking your absolute best.</p>
+          <div class="grid grid-cols-2 gap-6 mt-10">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"><iconify-icon icon="lucide:award" width="18" class="text-brand-600"></iconify-icon></div>
+              <div><div class="text-sm font-bold text-brand-900">Licensed Barbers</div><div class="text-xs text-gray-400 mt-0.5">Certified professionals</div></div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"><iconify-icon icon="lucide:clock" width="18" class="text-brand-600"></iconify-icon></div>
+              <div><div class="text-sm font-bold text-brand-900">On-Time Service</div><div class="text-xs text-gray-400 mt-0.5">We respect your time</div></div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"><iconify-icon icon="lucide:shield-check" width="18" class="text-brand-600"></iconify-icon></div>
+              <div><div class="text-sm font-bold text-brand-900">Hygiene First</div><div class="text-xs text-gray-400 mt-0.5">Sanitized tools always</div></div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"><iconify-icon icon="lucide:heart" width="18" class="text-brand-600"></iconify-icon></div>
+              <div><div class="text-sm font-bold text-brand-900">Community Focus</div><div class="text-xs text-gray-400 mt-0.5">Local events & charity</div></div>
+            </div>
+          </div>
+          <button onclick="openModal()" class="btn-primary px-8 py-4 rounded-xl font-semibold text-sm mt-10">
+            <span class="flex items-center gap-2">Visit Us Today<iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 bg-brand-600 relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-brand-500 rounded-full blur-3xl opacity-50"></div>
+      <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-700 rounded-full blur-3xl opacity-50"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10 fade-up">
+      <iconify-icon icon="lucide:scissors" width="48" class="text-brand-200 mb-6"></iconify-icon>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">Ready for Your Best <br>Look Yet?</h2>
+      <p class="text-brand-100 mt-6 text-lg max-w-xl mx-auto leading-relaxed">Book your appointment today and experience the Blade & Co. difference. Walk-ins welcome, but appointments are recommended.</p>
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <button onclick="openModal()" class="bg-white text-brand-700 px-8 py-4 rounded-xl font-semibold text-sm hover:bg-brand-50 transition-all hover:shadow-xl hover:-translate-y-0.5 flex items-center gap-2">
+          <iconify-icon icon="lucide:calendar-check" width="18"></iconify-icon>Book Appointment
+        </button>
+        <a href="tel:+15551234567" class="border-2 border-white/30 text-white px-8 py-4 rounded-xl font-semibold text-sm hover:bg-white/10 transition-all flex items-center gap-2">
+          <iconify-icon icon="lucide:phone" width="18"></iconify-icon>(555) 123-4567
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-950 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-brand-900">
+        <div class="col-span-2 md:col-span-1">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center"><iconify-icon icon="lucide:scissors" width="18" class="text-white"></iconify-icon></div>
+            <span class="text-lg font-bold text-white tracking-tight">BLADE & CO.</span>
+          </div>
+          <p class="text-sm text-brand-200/50 leading-relaxed">Premium grooming for the modern gentleman. Where tradition meets precision.</p>
+          <div class="flex gap-3 mt-5">
+            <a href="#" class="w-9 h-9 bg-brand-900 rounded-lg flex items-center justify-center hover:bg-brand-800 transition-colors"><iconify-icon icon="lucide:instagram" width="16" class="text-brand-300"></iconify-icon></a>
+            <a href="#" class="w-9 h-9 bg-brand-900 rounded-lg flex items-center justify-center hover:bg-brand-800 transition-colors"><iconify-icon icon="lucide:facebook" width="16" class="text-brand-300"></iconify-icon></a>
+            <a href="#" class="w-9 h-9 bg-brand-900 rounded-lg flex items-center justify-center hover:bg-brand-800 transition-colors"><iconify-icon icon="lucide:twitter" width="16" class="text-brand-300"></iconify-icon></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white mb-4">Quick Links</h4>
+          <div class="flex flex-col gap-2.5">
+            <a href="#services" class="text-sm text-brand-200/50 hover:text-brand-300 transition-colors">Services</a>
+            <a href="#pricing" class="text-sm text-brand-200/50 hover:text-brand-300 transition-colors">Pricing</a>
+            <a href="#gallery" class="text-sm text-brand-200/50 hover:text-brand-300 transition-colors">Gallery</a>
+            <a href="#reviews" class="text-sm text-brand-200/50 hover:text-brand-300 transition-colors">Reviews</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white mb-4">Hours</h4>
+          <div class="flex flex-col gap-2.5">
+            <div class="text-sm text-brand-200/50">Mon – Fri: 9am – 7pm</div>
+            <div class="text-sm text-brand-200/50">Saturday: 8am – 6pm</div>
+            <div class="text-sm text-brand-200/50">Sunday: 10am – 4pm</div>
+            <div class="text-sm text-green-400 mt-1 flex items-center gap-1.5"><div class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></div>Open Now</div>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white mb-4">Contact</h4>
+          <div class="flex flex-col gap-2.5">
+            <div class="text-sm text-brand-200/50 flex items-center gap-2"><iconify-icon icon="lucide:map-pin" width="14" class="text-brand-400"></iconify-icon>142 Main St, Brooklyn, NY</div>
+            <div class="text-sm text-brand-200/50 flex items-center gap-2"><iconify-icon icon="lucide:phone" width="14" class="text-brand-400"></iconify-icon>(555) 123-4567</div>
+            <div class="text-sm text-brand-200/50 flex items-center gap-2"><iconify-icon icon="lucide:mail" width="14" class="text-brand-400"></iconify-icon>hello@bladeandco.com</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8">
+        <p class="text-xs text-brand-200/30">© 2025 Blade & Co. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-xs text-brand-200/30 hover:text-brand-300 transition-colors">Privacy Policy</a>
+          <a href="#" class="text-xs text-brand-200/30 hover:text-brand-300 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Custom Cursor ───
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+    let currentHover = 'default';
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = mouseX + 'px';
+      dot.style.top = mouseY + 'px';
+    });
+
+    // Smooth ring follow with lerp
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.15;
+      ringY += (mouseY - ringY) * 0.15;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Detect hoverable elements
+    const hoverables = document.querySelectorAll('a, button, [onclick], input, select, textarea, .service-card, .price-card, .gallery-item, .testimonial-card');
+    const textElements = document.querySelectorAll('p, span, h1, h2, h3, h4, li, label');
+
+    hoverables.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        if (currentHover !== 'hovering') {
+          currentHover = 'hovering';
+          dot.classList.add('hovering');
+          ring.classList.add('hovering');
+          dot.classList.remove('text-hover', 'clicking');
+          ring.classList.remove('text-hover', 'clicking');
+        }
+      });
+      el.addEventListener('mouseleave', () => {
+        currentHover = 'default';
+        dot.classList.remove('hovering', 'text-hover', 'clicking');
+        ring.classList.remove('hovering', 'text-hover', 'clicking');
+      });
+    });
+
+    textElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        if (currentHover !== 'hovering') {
+          currentHover = 'text-hover';
+          dot.classList.add('text-hover');
+          ring.classList.add('text-hover');
+        }
+      });
+      el.addEventListener('mouseleave', () => {
+        if (currentHover === 'text-hover') {
+          currentHover = 'default';
+          dot.classList.remove('text-hover');
+          ring.classList.remove('text-hover');
+        }
+      });
+    });
+
+    // Click effect
+    document.addEventListener('mousedown', () => {
+      dot.classList.add('clicking');
+      ring.classList.add('clicking');
+    });
+    document.addEventListener('mouseup', () => {
+      dot.classList.remove('clicking');
+      ring.classList.remove('clicking');
+    });
+
+    // Hide when leaving window
+    document.addEventListener('mouseleave', () => {
+      dot.classList.add('hide');
+      ring.classList.add('hide');
+    });
+    document.addEventListener('mouseenter', () => {
+      dot.classList.remove('hide');
+      ring.classList.remove('hide');
+    });
+
+    // ─── Scroll Animations ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.fade-up, .slide-right, .scale-in').forEach(el => observer.observe(el));
+
+    // ─── Mobile Menu ───
+    let menuOpen = false;
+    function toggleMenu() {
+      menuOpen = !menuOpen;
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('menuIcon');
+      if (menuOpen) { menu.classList.add('open'); icon.setAttribute('icon', 'lucide:x'); }
+      else { menu.classList.remove('open'); icon.setAttribute('icon', 'lucide:menu'); }
+    }
+
+    // ─── Modal ───
+    function openModal() {
+      document.getElementById('modalBackdrop').classList.add('active');
+      document.getElementById('modalContent').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('active');
+      document.getElementById('modalContent').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // ─── Booking ───
+    function submitBooking(e) {
+      e.preventDefault();
+      closeModal();
+      showToast('Appointment booked successfully! See you soon 👊');
+      e.target.reset();
+    }
+
+    // ─── Toast ───
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    // ─── Nav Shadow ───
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.style.boxShadow = window.scrollY > 50 ? '0 4px 20px rgba(37, 99, 235, 0.08)' : 'none';
+    });
+
+    // ─── Escape Key ───
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
